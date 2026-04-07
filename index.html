@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fix & Chill: Мастерская</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1 class="title">Fix & Chill: Мастерская</h1>
+      <p id="subtitle" class="subtitle">Перетащи деталь на пунктирное место.</p>
+      <div class="header-row">
+        <div class="level-badge" aria-live="polite">
+          Уровень <span id="levelNum">1</span> из 11
+        </div>
+        <div class="coins-bar" aria-live="polite">
+          Монеты: <span id="coinsCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="gameField" class="game-field" aria-label="Игровое поле">
+      <!-- Уровень 1: стул -->
+      <div id="level-1" class="level-layer is-active">
+        <div class="chair">
+          <div class="chair-back"></div>
+          <div class="chair-seat"></div>
+          <div class="chair-leg chair-leg--fl"></div>
+          <div class="chair-leg chair-leg--fr"></div>
+          <div class="chair-leg chair-leg--bl"></div>
+          <div class="drop-zone lv1-zone"></div>
+        </div>
+        <div class="drag-item leg-piece" data-label="Ножка">Ножка</div>
+      </div>
+
+      <!-- Уровень 2: стол -->
+      <div id="level-2" class="level-layer">
+        <div class="table-fix">
+          <div class="table-top"></div>
+          <div class="table-leg tleg-fl"></div>
+          <div class="table-leg tleg-fr"></div>
+          <div class="table-leg tleg-bl"></div>
+          <div class="drop-zone lv2-zone"></div>
+        </div>
+        <div class="drag-item table-leg-piece" data-label="Ножка">Ножка</div>
+      </div>
+
+      <!-- Уровень 3: часы — стрелка -->
+      <div id="level-3" class="level-layer">
+        <div class="clock-face">
+          <div class="clock-dot"></div>
+          <div class="drop-zone lv3-zone"></div>
+        </div>
+        <div class="drag-item clock-hand" data-label="Стрелка">Стрелка</div>
+      </div>
+
+      <!-- Уровень 4: лампа — лампочка -->
+      <div id="level-4" class="level-layer">
+        <div class="lamp">
+          <div class="lamp-shade"></div>
+          <div class="lamp-bulb-socket">
+            <div class="drop-zone lv4-zone"></div>
+          </div>
+          <div class="lamp-stem"></div>
+          <div class="lamp-base"></div>
+        </div>
+        <div class="drag-item bulb-piece" data-label="Лампочка">Лампочка</div>
+      </div>
+
+      <!-- Уровень 5: картина — угол рамки -->
+      <div id="level-5" class="level-layer">
+        <div class="picture">
+          <div class="picture-frame"></div>
+          <div class="picture-canvas"></div>
+          <div class="drop-zone lv5-zone"></div>
+        </div>
+        <div class="drag-item corner-piece" data-label="Угол">Угол</div>
+      </div>
+
+      <!-- Уровень 6: машинка — колесо -->
+      <div id="level-6" class="level-layer">
+        <div class="toy-car">
+          <div class="car-body"></div>
+          <div class="car-wheel w1"></div>
+          <div class="car-wheel w2"></div>
+          <div class="car-wheel w3"></div>
+          <div class="drop-zone lv6-zone"></div>
+        </div>
+        <div class="drag-item wheel-piece" data-label="Колесо">Колесо</div>
+      </div>
+
+      <!-- Уровень 7: кружка — ручка -->
+      <div id="level-7" class="level-layer">
+        <div class="mug">
+          <div class="mug-body"></div>
+          <div class="drop-zone lv7-zone"></div>
+        </div>
+        <div class="drag-item mug-handle" data-label="Ручка">Ручка</div>
+      </div>
+
+      <!-- Уровень 8: книга — корешок -->
+      <div id="level-8" class="level-layer">
+        <div class="book">
+          <div class="book-pages"></div>
+          <div class="drop-zone lv8-zone"></div>
+        </div>
+        <div class="drag-item spine-label" data-label="Корешок">Корешок</div>
+      </div>
+
+      <!-- Уровень 9: окно — стекло -->
+      <div id="level-9" class="level-layer">
+        <div class="window-fix">
+          <div class="window-bar h"></div>
+          <div class="window-bar v"></div>
+          <div class="window-frame"></div>
+          <div class="drop-zone lv9-zone"></div>
+        </div>
+        <div class="drag-item glass-piece" data-label="Стекло">Стекло</div>
+      </div>
+
+      <!-- Уровень 10: чайник — носик -->
+      <div id="level-10" class="level-layer">
+        <div class="kettle">
+          <div class="kettle-body"></div>
+          <div class="kettle-lid"></div>
+          <div class="drop-zone lv10-zone"></div>
+        </div>
+        <div class="drag-item spout-piece" data-label="Носик">Носик</div>
+      </div>
+
+      <!-- Уровень 11: радио — антенна -->
+      <div id="level-11" class="level-layer">
+        <div class="radio-box">
+          <div class="radio-screen"></div>
+          <div class="radio-knob"></div>
+          <div class="drop-zone lv11-zone"></div>
+        </div>
+        <div class="drag-item antenna-piece" data-label="Антенна">Антенна</div>
+      </div>
+    </main>
+
+    <p id="message" class="message" hidden>Починил!</p>
+    <div class="footer-actions">
+      <button type="button" id="nextBtn" class="next-btn" hidden>Следующий уровень</button>
+      <p id="allDone" class="all-done" hidden>Все уровни пройдены! Ты супер-мастер!</p>
+    </div>
+  </div>
+</body>
+</html>
