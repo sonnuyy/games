@@ -1,6 +1,7 @@
 /**
  * Fix & Chill: Мастерская — 11 уровней
- * Перетаскивание: mousedown → mousemove → mouseup
+ * Мышь: pointerdown + движение на window (capture).
+ * Телефон: touchstart + touchmove/touchend на window — так надёжнее, чем только pointer*.
  */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -37,9 +38,30 @@ document.addEventListener("DOMContentLoaded", function () {
   var grabOffsetX = 0;
   var grabOffsetY = 0;
 
-  // Какую деталь сейчас тянем (заполняется при mousedown)
+  // Какую деталь сейчас тянем
   var dragEl = null;
   var dropZoneEl = null;
+  var activePointerId = null;
+  // Для телефона: номер пальца из Touch Events
+  var activeTouchId = null;
+  // На телефоне тянем через touch*; плюс запасной вариант, если браузер не помечает палец как coarse
+  var useTouchPath = (function () {
+    if (typeof window.matchMedia !== "function") {
+      return "ontouchstart" in window;
+    }
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      return true;
+    }
+    var touchCapable =
+      "ontouchstart" in window ||
+      (typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 0);
+    if (touchCapable && window.matchMedia("(max-width: 1024px)").matches) {
+      return true;
+    }
+    return false;
+  })();
+  var pointerTrackingOn = false;
+  var touchTrackingOn = false;
 
   function updateCoinsDisplay() {
     coinsCount.textContent = String(coins);
@@ -121,41 +143,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // --- Захват детали (только активный уровень) ---
-  gameField.addEventListener("mousedown", function (e) {
-    var item = e.target.closest(".drag-item");
-    if (!item) {
-      return;
-    }
-
-    var layer = item.closest(".level-layer");
-    if (!layer || !layer.classList.contains("is-active")) {
-      return;
-    }
-    if (item.classList.contains("is-fixed")) {
-      return;
-    }
-
-    e.preventDefault();
-    isDragging = true;
-    dragEl = item;
-    dropZoneEl = layer.querySelector(".drop-zone");
-
-    var legRect = dragEl.getBoundingClientRect();
-    grabOffsetX = e.clientX - legRect.left;
-    grabOffsetY = e.clientY - legRect.top;
-
-    dragEl.style.zIndex = "20";
-  });
-
-  document.addEventListener("mousemove", function (e) {
+  /**
+   * Двигаем деталь за координатами (clientX/clientY — как у мыши, так у касания)
+   */
+  function moveDragTo(clientX, clientY) {
     if (!isDragging || isRepaired || !dragEl) {
       return;
     }
 
     var fieldRect = gameField.getBoundingClientRect();
-    var newLeft = e.clientX - fieldRect.left - grabOffsetX;
-    var newTop = e.clientY - fieldRect.top - grabOffsetY;
+    var newLeft = clientX - fieldRect.left - grabOffsetX;
+    var newTop = clientY - fieldRect.top - grabOffsetY;
 
     var maxLeft = gameField.clientWidth - dragEl.offsetWidth;
     var maxTop = gameField.clientHeight - dragEl.offsetHeight;
@@ -174,30 +172,235 @@ document.addEventListener("DOMContentLoaded", function () {
 
     dragEl.style.left = newLeft + "px";
     dragEl.style.top = newTop + "px";
-  });
+  }
 
-  document.addEventListener("mouseup", function () {
+  function removePointerWindowListeners() {
+    if (!pointerTrackingOn) {
+      return;
+    }
+    pointerTrackingOn = false;
+    window.removeEventListener("pointermove", onWindowPointerMove, true);
+    window.removeEventListener("pointerup", onWindowPointerUp, true);
+    window.removeEventListener("pointercancel", onWindowPointerUp, true);
+  }
+
+  function removeTouchWindowListeners() {
+    if (!touchTrackingOn) {
+      return;
+    }
+    touchTrackingOn = false;
+    window.removeEventListener("touchmove", onWindowTouchMove, true);
+    window.removeEventListener("touchend", onWindowTouchEnd, true);
+    window.removeEventListener("touchcancel", onWindowTouchEnd, true);
+  }
+
+  function onWindowPointerMove(e) {
+    if (e.pointerId !== activePointerId) {
+      return;
+    }
+    e.preventDefault();
+    moveDragTo(e.clientX, e.clientY);
+  }
+
+  function onWindowPointerUp(e) {
+    if (e.pointerId !== activePointerId) {
+      return;
+    }
+    removePointerWindowListeners();
+    finishDrag();
+  }
+
+  function onWindowTouchMove(e) {
+    var i;
+    var t;
+    for (i = 0; i < e.changedTouches.length; i++) {
+      t = e.changedTouches[i];
+      if (t.identifier === activeTouchId) {
+        e.preventDefault();
+        moveDragTo(t.clientX, t.clientY);
+        return;
+      }
+    }
+    /* Иногда координаты только в touches */
+    for (i = 0; i < e.touches.length; i++) {
+      t = e.touches[i];
+      if (t.identifier === activeTouchId) {
+        e.preventDefault();
+        moveDragTo(t.clientX, t.clientY);
+        return;
+      }
+    }
+  }
+
+  function onWindowTouchEnd(e) {
+    var i;
+    for (i = 0; i < e.changedTouches.length; i++) {
+      if (e.changedTouches[i].identifier === activeTouchId) {
+        e.preventDefault();
+        removeTouchWindowListeners();
+        activeTouchId = null;
+        finishDrag();
+        return;
+      }
+    }
+  }
+
+  /**
+   * Отпустили палец/мышь: проверка зоны и сброс
+   */
+  function finishDrag() {
     if (!isDragging) {
       return;
     }
+
+    removePointerWindowListeners();
+    removeTouchWindowListeners();
+
+    var el = dragEl;
+    var zone = dropZoneEl;
+    var pid = activePointerId;
+
     isDragging = false;
-    if (dragEl) {
-      dragEl.style.zIndex = "";
-    }
+    activePointerId = null;
+    activeTouchId = null;
 
-    if (isRepaired || !dragEl || !dropZoneEl) {
-      dragEl = null;
-      dropZoneEl = null;
-      return;
-    }
-
-    if (isDragOverZone()) {
-      onRepairSuccess();
+    if (el) {
+      el.style.zIndex = "";
+      if (pid != null) {
+        try {
+          el.releasePointerCapture(pid);
+        } catch (ignore) {
+          /* уже отпущено */
+        }
+      }
     }
 
     dragEl = null;
     dropZoneEl = null;
-  });
+
+    if (isRepaired || !el || !zone) {
+      return;
+    }
+
+    dragEl = el;
+    dropZoneEl = zone;
+    if (isDragOverZone()) {
+      onRepairSuccess();
+    }
+    dragEl = null;
+    dropZoneEl = null;
+  }
+
+  /**
+   * Начать перетаскивание (общая часть для мыши и пальца)
+   */
+  function beginDrag(item, layer, clientX, clientY, pointerIdForCapture) {
+    isDragging = true;
+    dragEl = item;
+    dropZoneEl = layer.querySelector(".drop-zone");
+
+    var rect = dragEl.getBoundingClientRect();
+    grabOffsetX = clientX - rect.left;
+    grabOffsetY = clientY - rect.top;
+
+    dragEl.style.zIndex = "20";
+
+    if (pointerIdForCapture != null) {
+      activePointerId = pointerIdForCapture;
+      try {
+        dragEl.setPointerCapture(pointerIdForCapture);
+      } catch (ignore) {
+        /* старые браузеры */
+      }
+      pointerTrackingOn = true;
+      window.addEventListener("pointermove", onWindowPointerMove, {
+        capture: true,
+        passive: false
+      });
+      window.addEventListener("pointerup", onWindowPointerUp, { capture: true });
+      window.addEventListener("pointercancel", onWindowPointerUp, { capture: true });
+    }
+  }
+
+  function targetToElement(t) {
+    if (!t) {
+      return null;
+    }
+    return t.nodeType === 1 ? t : t.parentElement;
+  }
+
+  function tryStartDragFromEventTarget(targetEl, clientX, clientY, pointerIdForCapture) {
+    var item = targetEl && targetEl.closest(".drag-item");
+    if (!item) {
+      return false;
+    }
+    var layer = item.closest(".level-layer");
+    if (!layer || !layer.classList.contains("is-active")) {
+      return false;
+    }
+    if (item.classList.contains("is-fixed")) {
+      return false;
+    }
+    beginDrag(item, layer, clientX, clientY, pointerIdForCapture);
+    return true;
+  }
+
+  // --- Телефон: только Touch Events (надёжнее, чем pointer* на части браузеров) ---
+  gameField.addEventListener(
+    "touchstart",
+    function (e) {
+      if (!useTouchPath) {
+        return;
+      }
+      if (e.touches.length !== 1) {
+        return;
+      }
+      var touch = e.touches[0];
+      var el = targetToElement(e.target);
+      if (!tryStartDragFromEventTarget(el, touch.clientX, touch.clientY, null)) {
+        return;
+      }
+      e.preventDefault();
+      activeTouchId = touch.identifier;
+      touchTrackingOn = true;
+      window.addEventListener("touchmove", onWindowTouchMove, {
+        capture: true,
+        passive: false
+      });
+      window.addEventListener("touchend", onWindowTouchEnd, { capture: true, passive: false });
+      window.addEventListener("touchcancel", onWindowTouchEnd, { capture: true, passive: false });
+    },
+    { passive: false }
+  );
+
+  // --- Компьютер и планшеты со стилусом: Pointer Events + window (capture) ---
+  gameField.addEventListener(
+    "pointerdown",
+    function (e) {
+      /* На телефоне палец идёт через touchstart; мышь на ноутбуке — всё равно через pointer */
+      if (useTouchPath && e.pointerType !== "mouse") {
+        return;
+      }
+      if (e.pointerType === "mouse" && e.button !== 0) {
+        return;
+      }
+      var item = e.target.closest(".drag-item");
+      if (!item) {
+        return;
+      }
+      var layer = item.closest(".level-layer");
+      if (!layer || !layer.classList.contains("is-active")) {
+        return;
+      }
+      if (item.classList.contains("is-fixed")) {
+        return;
+      }
+
+      e.preventDefault();
+      beginDrag(item, layer, e.clientX, e.clientY, e.pointerId);
+    },
+    { passive: false }
+  );
 
   // Следующий уровень
   nextBtn.addEventListener("click", function () {
