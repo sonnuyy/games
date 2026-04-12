@@ -14,11 +14,15 @@
       <p id="subtitle" class="subtitle">Перетащи деталь на пунктирное место.</p>
       <div class="header-row">
         <div class="level-badge" aria-live="polite">
-          Уровень <span id="levelNum">1</span> из 11
+          Уровень <span id="levelNum">1</span> из 20
         </div>
         <div class="coins-bar" aria-live="polite">
           Монеты: <span id="coinsCount">0</span>
         </div>
+      </div>
+      <div class="level-task" aria-live="polite">
+        <span class="level-task-label">Что чиним?</span>
+        <span id="levelWhat" class="level-task-what">—</span>
       </div>
     </header>
 
@@ -139,6 +143,97 @@
           <div class="drop-zone lv11-zone"></div>
         </div>
         <div class="drag-item antenna-piece" data-label="Антенна">Антенна</div>
+      </div>
+
+      <!-- Уровень 12: полка — кронштейн -->
+      <div id="level-12" class="level-layer">
+        <div class="shelf-scene">
+          <div class="shelf-wall"></div>
+          <div class="shelf-board"></div>
+          <div class="shelf-bracket sb-left"></div>
+          <div class="drop-zone lv12-zone"></div>
+        </div>
+        <div class="drag-item shelf-bracket-piece" data-label="Кронштейн">Кронштейн</div>
+      </div>
+
+      <!-- Уровень 13: зеркало — стекло -->
+      <div id="level-13" class="level-layer">
+        <div class="mirror-scene">
+          <div class="mirror-frame"></div>
+          <div class="drop-zone lv13-zone"></div>
+        </div>
+        <div class="drag-item mirror-insert" data-label="Зеркало">Зеркало</div>
+      </div>
+
+      <!-- Уровень 14: зонт — ручка -->
+      <div id="level-14" class="level-layer">
+        <div class="umbrella-scene">
+          <div class="umbrella-top"></div>
+          <div class="drop-zone lv14-zone"></div>
+        </div>
+        <div class="drag-item umbrella-stick" data-label="Ручка">Ручка</div>
+      </div>
+
+      <!-- Уровень 15: будильник — колокольчик -->
+      <div id="level-15" class="level-layer">
+        <div class="alarm-scene">
+          <div class="alarm-bell ab-left"></div>
+          <div class="drop-zone lv15-zone"></div>
+          <div class="alarm-face"></div>
+          <div class="alarm-foot af-l"></div>
+          <div class="alarm-foot af-r"></div>
+        </div>
+        <div class="drag-item alarm-bell-piece" data-label="Колокол">Колокол</div>
+      </div>
+
+      <!-- Уровень 16: рюкзак — лямка -->
+      <div id="level-16" class="level-layer">
+        <div class="backpack-scene">
+          <div class="backpack-body"></div>
+          <div class="backpack-strap-fixed"></div>
+          <div class="drop-zone lv16-zone"></div>
+        </div>
+        <div class="drag-item backpack-strap-drag" data-label="Лямка">Лямка</div>
+      </div>
+
+      <!-- Уровень 17: телефон — камера -->
+      <div id="level-17" class="level-layer">
+        <div class="phone-scene">
+          <div class="phone-body"></div>
+          <div class="phone-screen"></div>
+          <div class="drop-zone lv17-zone"></div>
+        </div>
+        <div class="drag-item phone-lens" data-label="Камера">Камера</div>
+      </div>
+
+      <!-- Уровень 18: лопата — черенок -->
+      <div id="level-18" class="level-layer">
+        <div class="shovel-scene">
+          <div class="shovel-blade"></div>
+          <div class="drop-zone lv18-zone"></div>
+        </div>
+        <div class="drag-item shovel-handle-drag" data-label="Черенок">Черенок</div>
+      </div>
+
+      <!-- Уровень 19: замок — дужка -->
+      <div id="level-19" class="level-layer">
+        <div class="padlock-scene">
+          <div class="padlock-body"></div>
+          <div class="drop-zone lv19-zone"></div>
+        </div>
+        <div class="drag-item padlock-shackle-drag" data-label="Дужка">Дужка</div>
+      </div>
+
+      <!-- Уровень 20: корона — зубец -->
+      <div id="level-20" class="level-layer">
+        <div class="crown-scene">
+          <div class="crown-band"></div>
+          <div class="crown-spike cs1"></div>
+          <div class="crown-spike cs2"></div>
+          <div class="crown-spike cs3"></div>
+          <div class="drop-zone lv20-zone"></div>
+        </div>
+        <div class="drag-item crown-spike-drag" data-label="Зубец">Зубец</div>
       </div>
     </main>
 

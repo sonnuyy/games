@@ -1,5 +1,5 @@
 /**
- * Fix & Chill: Мастерская — 11 уровней
+ * Fix & Chill: Мастерская — 20 уровней
  * Мышь: pointerdown + движение на window (capture).
  * Телефон: touchstart + touchmove/touchend на window — так надёжнее, чем только pointer*.
  */
@@ -10,10 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var message = document.getElementById("message");
   var subtitle = document.getElementById("subtitle");
   var levelNumSpan = document.getElementById("levelNum");
+  var levelWhatSpan = document.getElementById("levelWhat");
   var nextBtn = document.getElementById("nextBtn");
   var allDone = document.getElementById("allDone");
 
-  var MAX_LEVEL = 11;
+  var MAX_LEVEL = 20;
 
   // Подсказка для каждого уровня (порядок как в HTML)
   var LEVEL_HINTS = [
@@ -27,7 +28,40 @@ document.addEventListener("DOMContentLoaded", function () {
     "Наклей корешок на книгу слева.",
     "Вставь стекло в середину окна.",
     "Прикрепи носик к чайнику справа.",
-    "Вставь антенну в гнездо сверху радио."
+    "Вставь антенну в гнездо сверху радио.",
+    "Повесь второй кронштейн под полку.",
+    "Вставь зеркало в раму.",
+    "Прикрепи ручку к зонту.",
+    "Поставь второй колокольчик на будильник.",
+    "Прикрепи вторую лямку к рюкзаку.",
+    "Вставь «камеру» в вырез на телефоне.",
+    "Соедини черенок с лопатой.",
+    "Надень дужку на корпус замка.",
+    "Поставь зубец на корону."
+  ];
+
+  // Коротко: предмет и что именно чиним (показывается на каждом уровне)
+  var LEVEL_WHAT_FIX = [
+    "Стул — поставить ножку",
+    "Стол — поставить ножку",
+    "Часы — прикрепить стрелку",
+    "Лампа — вкрутить лампочку",
+    "Картина — угол рамки",
+    "Машинка — колесо",
+    "Кружка — ручка",
+    "Книга — корешок",
+    "Окно — стекло",
+    "Чайник — носик",
+    "Радио — антенна",
+    "Полка — кронштейн",
+    "Зеркало — вставить зеркало",
+    "Зонт — ручка",
+    "Будильник — колокольчик",
+    "Рюкзак — лямка",
+    "Телефон — камера",
+    "Лопата — черенок",
+    "Замок — дужка",
+    "Корона — зубец"
   ];
 
   var coins = 0;
@@ -87,6 +121,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     levelNumSpan.textContent = String(num);
     subtitle.textContent = LEVEL_HINTS[num - 1] || "";
+    if (levelWhatSpan) {
+      levelWhatSpan.textContent = LEVEL_WHAT_FIX[num - 1] || "—";
+    }
   }
 
   /**
@@ -109,17 +146,69 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /**
-   * Прилипнуть деталь к центру зоны
+   * Поставить деталь в красную зону: координаты от .level-layer.
+   * Размер детали — из CSS (.is-fixed), как у «родных» частей.
+   * Выравнивание: ножки/колёса — к нижнему краю зоны и по центру по ширине; остальное — по центру.
    */
-  function snapPieceToZone() {
-    var fieldRect = gameField.getBoundingClientRect();
-    var zoneRect = dropZoneEl.getBoundingClientRect();
+  function snapPieceToZone(piece, zone) {
+    if (!piece || !zone) {
+      return;
+    }
+    var layer = zone.closest(".level-layer");
+    if (!layer) {
+      return;
+    }
 
-    var left = zoneRect.left - fieldRect.left + zoneRect.width / 2 - dragEl.offsetWidth / 2;
-    var top = zoneRect.top - fieldRect.top + zoneRect.height / 2 - dragEl.offsetHeight / 2;
+    var lr = layer.getBoundingClientRect();
+    var zr = zone.getBoundingClientRect();
+    var zlx = zr.left - lr.left;
+    var zty = zr.top - lr.top;
+    var zw = zr.width;
+    var zh = zr.height;
 
-    dragEl.style.left = left + "px";
-    dragEl.style.top = top + "px";
+    /* Носик чайника: зона с rotate — по центру, размер из CSS */
+    if (zone.classList.contains("lv10-zone")) {
+      piece.style.width = "";
+      piece.style.height = "";
+      piece.style.boxSizing = "";
+      var cx10 = zr.left + zr.width / 2 - lr.left;
+      var cy10 = zr.top + zr.height / 2 - lr.top;
+      piece.style.left = Math.round(cx10 - piece.offsetWidth / 2) + "px";
+      piece.style.top = Math.round(cy10 - piece.offsetHeight / 2) + "px";
+      return;
+    }
+
+    piece.style.width = "";
+    piece.style.height = "";
+    piece.style.boxSizing = "";
+
+    var pw = piece.offsetWidth;
+    var ph = piece.offsetHeight;
+    var relLeft;
+    var relTop;
+
+    /* Ножки стула/стола и колесо — стоят на «полу», как остальные */
+    if (
+      zone.classList.contains("lv1-zone") ||
+      zone.classList.contains("lv2-zone") ||
+      zone.classList.contains("lv6-zone") ||
+      zone.classList.contains("lv14-zone") ||
+      zone.classList.contains("lv18-zone") ||
+      zone.classList.contains("lv20-zone")
+    ) {
+      relLeft = zlx + (zw - pw) / 2;
+      relTop = zty + zh - ph;
+    } else if (zone.classList.contains("lv5-zone")) {
+      /* Угол рамки — к правому нижнему углу зоны */
+      relLeft = zlx + zw - pw;
+      relTop = zty + zh - ph;
+    } else {
+      relLeft = zlx + (zw - pw) / 2;
+      relTop = zty + (zh - ph) / 2;
+    }
+
+    piece.style.left = Math.round(relLeft) + "px";
+    piece.style.top = Math.round(relTop) + "px";
   }
 
   function onRepairSuccess() {
@@ -131,8 +220,17 @@ document.addEventListener("DOMContentLoaded", function () {
     coins = coins + 10;
     updateCoinsDisplay();
 
-    snapPieceToZone();
-    dragEl.classList.add("is-fixed");
+    var piece = dragEl;
+    var zoneEl = dropZoneEl;
+
+    piece.classList.add("is-fixed");
+    zoneEl.classList.add("is-filled");
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        snapPieceToZone(piece, zoneEl);
+      });
+    });
 
     message.hidden = false;
 
