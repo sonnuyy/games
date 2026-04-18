@@ -2,37 +2,54 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --ink: #171717;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --line-strong: #a3a3a3;
+  --field: #ebebeb;
+  --piece: #525252;
+  --piece-dark: #262626;
+  --piece-light: #d4d4d4;
+  --accent: #171717;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(160deg, #2d6a4f 0%, #1b4332 45%, #40916c 100%);
+  background: var(--bg);
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  color: #fff;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .page {
   max-width: 520px;
   margin: 2rem auto;
-  padding: 1.5rem;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 1.75rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .header {
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .title {
-  margin: 0 0 0.35rem;
-  font-size: 1.35rem;
+  margin: 0 0 0.4rem;
+  font-size: 1.125rem;
+  font-weight: 500;
 }
 
 .subtitle {
-  margin: 0 0 0.75rem;
-  font-size: 0.95rem;
-  opacity: 0.95;
+  margin: 0 0 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 400;
 }
 
 .header-row {
@@ -43,66 +60,60 @@ body {
   align-items: center;
 }
 
-/* На каждом уровне: что именно чиним */
 .level-task {
-  margin: 0.85rem 0 0;
-  padding: 0.55rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.65rem 1rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  border: 1px solid var(--line);
 }
 
 .level-task-label {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.6875rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.85;
-  margin-bottom: 0.2rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
 }
 
 .level-task-what {
   display: block;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .level-badge {
-  padding: 0.4rem 0.9rem;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
 .coins-bar {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  background: #d4a373;
-  color: #1b4332;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ink);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  background: var(--surface);
 }
 
-/* Игровое поле */
 .game-field {
   position: relative;
   width: 100%;
   height: 320px;
   margin: 0 auto;
-  background: #95d5b2;
-  border-radius: 12px;
-  border: 3px solid #1b4332;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
   overflow: hidden;
-  /* Меньше случайного скролла страницы при жесте на поле */
   touch-action: manipulation;
 }
 
-/* Один уровень на весь экран поля */
 .level-layer {
   position: absolute;
   inset: 0;
@@ -113,9 +124,7 @@ body {
   display: block;
 }
 
-/* Общие стили перетаскиваемой детали */
 .drag-item {
-  /* На телефоне не даём странице «украсть» жест (скролл вместо перетаскивания) */
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -125,14 +134,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: #f5e6d3;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--surface);
   text-align: center;
-  user-select: none;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
-  border-radius: 4px;
+  border-radius: 2px;
   z-index: 2;
+  border: 1px solid var(--piece-dark);
+  box-shadow: none;
 }
 
 .drag-item:active {
@@ -141,8 +150,6 @@ body {
 
 .drag-item.is-fixed {
   cursor: default;
-  box-shadow: none;
-  /* Подпись на детали не нужна, когда она встала на место */
   font-size: 0 !important;
   line-height: 0 !important;
   color: transparent !important;
@@ -150,49 +157,47 @@ body {
   padding: 0;
 }
 
-/* --- После ремонта: те же размеры, что у остальных деталей на уровне --- */
-
 #level-1 .leg-piece.is-fixed {
   width: 14px;
   height: 68px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-2 .table-leg-piece.is-fixed {
   width: 12px;
   height: 72px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-3 .clock-hand.is-fixed {
   width: 5px;
   height: 36px;
   border-width: 1px;
-  border-radius: 2px;
-  background: #222;
+  border-radius: 1px;
+  background: var(--piece-dark);
 }
 
 #level-4 .bulb-piece.is-fixed {
   width: 22px;
   height: 22px;
-  border-width: 2px;
+  border-width: 1px;
   border-radius: 50%;
-  background: #fff9db;
+  background: var(--piece-light);
 }
 
 #level-5 .corner-piece.is-fixed {
   width: 14px;
   height: 14px;
-  border-width: 2px;
-  border-radius: 1px;
+  border-width: 1px;
+  border-radius: 0;
 }
 
 #level-6 .wheel-piece.is-fixed {
   width: 28px;
   height: 28px;
-  border-width: 3px;
+  border-width: 1px;
   border-radius: 50%;
 }
 
@@ -200,7 +205,7 @@ body {
   display: block;
   width: 12px;
   height: 54px;
-  border-width: 5px;
+  border-width: 3px;
   border-left: none;
   border-radius: 0 12px 12px 0;
 }
@@ -208,87 +213,87 @@ body {
 #level-8 .spine-label.is-fixed {
   width: 18px;
   height: 110px;
-  border-width: 2px;
-  border-radius: 2px 0 0 2px;
+  border-width: 1px;
+  border-radius: 1px 0 0 1px;
 }
 
 #level-9 .glass-piece.is-fixed {
   width: 62px;
   height: 46px;
-  border-width: 2px;
-  border-radius: 2px;
-  background: rgba(173, 216, 230, 0.55);
+  border-width: 1px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.5);
 }
 
 #level-10 .spout-piece.is-fixed {
   width: 34px;
   height: 12px;
-  border-width: 2px;
-  border-radius: 3px 10px 10px 3px;
+  border-width: 1px;
+  border-radius: 2px 8px 8px 2px;
   transform: rotate(-12deg);
 }
 
 #level-11 .antenna-piece.is-fixed {
   width: 8px;
   height: 32px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
   writing-mode: horizontal-tb;
 }
 
 #level-12 .shelf-bracket-piece.is-fixed {
   width: 10px;
   height: 36px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-13 .mirror-insert.is-fixed {
   width: 56px;
   height: 76px;
-  border-width: 2px;
-  border-radius: 4px;
+  border-width: 1px;
+  border-radius: 2px;
 }
 
 #level-14 .umbrella-stick.is-fixed {
   width: 8px;
   height: 52px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-15 .alarm-bell-piece.is-fixed {
   width: 22px;
   height: 18px;
-  border-width: 2px;
+  border-width: 1px;
   border-radius: 50% 50% 40% 40%;
 }
 
 #level-16 .backpack-strap-drag.is-fixed {
   width: 8px;
   height: 44px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-17 .phone-lens.is-fixed {
   width: 12px;
   height: 12px;
-  border-width: 2px;
+  border-width: 1px;
   border-radius: 50%;
 }
 
 #level-18 .shovel-handle-drag.is-fixed {
   width: 10px;
   height: 56px;
-  border-width: 2px;
-  border-radius: 2px;
+  border-width: 1px;
+  border-radius: 1px;
 }
 
 #level-19 .padlock-shackle-drag.is-fixed {
   width: 28px;
   height: 22px;
-  border-width: 3px;
+  border-width: 1px;
   border-radius: 14px 14px 0 0;
   border-bottom: none;
   background: transparent;
@@ -301,27 +306,24 @@ body {
   clip-path: none;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-bottom: 16px solid #d4af37;
+  border-bottom: 16px solid var(--piece);
   background: transparent;
   border-top: none;
   box-shadow: none;
 }
 
-/* Пунктирная зона сброса (общий вид) */
 .drop-zone {
   position: absolute;
-  border: 3px dashed #c1121f;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.35);
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
 }
 
-/* После успеха пунктир убираем — деталь уже стоит на этом месте */
 .drop-zone.is-filled {
   opacity: 0;
   pointer-events: none;
 }
 
-/* ========== Уровень 1: стул ========== */
 .chair {
   position: absolute;
   left: 50%;
@@ -338,9 +340,9 @@ body {
   bottom: 88px;
   width: 100px;
   height: 55px;
-  background: #8b5a2b;
-  border-radius: 4px;
-  border: 2px solid #5c3d1e;
+  background: var(--piece);
+  border-radius: 2px;
+  border: 1px solid var(--piece-dark);
 }
 
 .chair-seat {
@@ -350,9 +352,9 @@ body {
   bottom: 68px;
   width: 120px;
   height: 22px;
-  background: #a0522d;
-  border-radius: 4px;
-  border: 2px solid #5c3d1e;
+  background: var(--piece);
+  border-radius: 2px;
+  border: 1px solid var(--piece-dark);
 }
 
 .chair-leg {
@@ -360,9 +362,9 @@ body {
   bottom: 0;
   width: 14px;
   height: 68px;
-  background: #6b4423;
-  border: 2px solid #3d2814;
-  border-radius: 2px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
 }
 
 .chair-leg--fl {
@@ -389,11 +391,10 @@ body {
   top: 206px;
   width: 48px;
   height: 90px;
-  background: #6b4423;
-  border: 3px solid #3d2814;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
 }
 
-/* ========== Уровень 2: стол ========== */
 .table-fix {
   position: absolute;
   left: 50%;
@@ -410,9 +411,9 @@ body {
   bottom: 72px;
   width: 150px;
   height: 18px;
-  background: #6f4e37;
-  border: 2px solid #3d2814;
-  border-radius: 3px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 2px;
 }
 
 .table-leg {
@@ -420,9 +421,9 @@ body {
   bottom: 0;
   width: 12px;
   height: 72px;
-  background: #5c4033;
-  border: 2px solid #2d1f18;
-  border-radius: 2px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
 }
 
 .tleg-fl {
@@ -449,11 +450,10 @@ body {
   top: 200px;
   width: 44px;
   height: 88px;
-  background: #5c4033;
-  border: 3px solid #2d1f18;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
 }
 
-/* ========== Уровень 3: часы ========== */
 .clock-face {
   position: absolute;
   left: 50%;
@@ -462,9 +462,8 @@ body {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: #fefae0;
-  border: 6px solid #bc6c25;
-  box-shadow: inset 0 0 0 3px #dda15e;
+  background: var(--surface);
+  border: 2px solid var(--ink);
 }
 
 .clock-dot {
@@ -475,7 +474,7 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #333;
+  background: var(--ink);
 }
 
 .lv3-zone {
@@ -494,14 +493,13 @@ body {
   top: 210px;
   width: 14px;
   height: 70px;
-  background: #333;
-  border: 2px solid #111;
-  border-radius: 2px;
-  color: #ccc;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  color: var(--piece-light);
   font-size: 9px;
 }
 
-/* ========== Уровень 4: лампа ========== */
 .lamp {
   position: absolute;
   left: 50%;
@@ -518,9 +516,9 @@ body {
   top: 0;
   width: 90px;
   height: 45px;
-  background: #e9c46a;
-  border: 2px solid #bc6c25;
-  border-radius: 8px 8px 4px 4px;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px 4px 2px 2px;
 }
 
 .lamp-bulb-socket {
@@ -530,9 +528,9 @@ body {
   top: 42px;
   width: 36px;
   height: 28px;
-  background: #6c757d;
-  border-radius: 0 0 6px 6px;
-  border: 2px solid #495057;
+  background: var(--piece);
+  border-radius: 0 0 4px 4px;
+  border: 1px solid var(--piece-dark);
 }
 
 .lv4-zone {
@@ -551,8 +549,8 @@ body {
   top: 68px;
   width: 8px;
   height: 80px;
-  background: #adb5bd;
-  border-radius: 2px;
+  background: var(--piece-light);
+  border-radius: 1px;
 }
 
 .lamp-base {
@@ -562,8 +560,8 @@ body {
   bottom: 0;
   width: 70px;
   height: 18px;
-  background: #495057;
-  border-radius: 4px;
+  background: var(--piece-dark);
+  border-radius: 2px;
 }
 
 .bulb-piece {
@@ -572,13 +570,12 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #fff3bf;
-  border: 3px solid #e9c46a;
-  color: #7c6f00;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
   font-size: 9px;
 }
 
-/* ========== Уровень 5: картина ========== */
 .picture {
   position: absolute;
   left: 50%;
@@ -591,23 +588,22 @@ body {
 .picture-frame {
   position: absolute;
   inset: 0;
-  border: 14px solid #8b6914;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 2px #5c4d0f;
+  border: 12px solid var(--piece);
+  border-radius: 2px;
 }
 
 .picture-canvas {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  top: 14px;
-  bottom: 14px;
-  background: linear-gradient(135deg, #89c2d9, #468faf);
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  background: var(--piece-light);
 }
 
 .lv5-zone {
-  right: 14px;
-  bottom: 14px;
+  right: 12px;
+  bottom: 12px;
   width: 28px;
   height: 28px;
 }
@@ -617,13 +613,12 @@ body {
   top: 210px;
   width: 32px;
   height: 32px;
-  background: #8b6914;
-  border: 3px solid #5c4d0f;
-  color: #f5e6d3;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  color: var(--surface);
   font-size: 9px;
 }
 
-/* ========== Уровень 6: машинка ========== */
 .toy-car {
   position: absolute;
   left: 50%;
@@ -640,9 +635,9 @@ body {
   bottom: 28px;
   width: 160px;
   height: 44px;
-  background: #e63946;
-  border: 3px solid #9d0208;
-  border-radius: 8px 20px 6px 6px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 4px 16px 4px 4px;
 }
 
 .car-wheel {
@@ -651,8 +646,8 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #212529;
-  border: 3px solid #000;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
 }
 
 .car-wheel.w1 {
@@ -681,13 +676,12 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #212529;
-  border: 3px solid #000;
-  color: #adb5bd;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  color: var(--piece-light);
   font-size: 9px;
 }
 
-/* ========== Уровень 7: кружка ========== */
 .mug {
   position: absolute;
   left: 50%;
@@ -704,9 +698,9 @@ body {
   bottom: 0;
   width: 90px;
   height: 100px;
-  background: #457b9d;
-  border: 3px solid #1d3557;
-  border-radius: 6px 6px 12px 12px;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px 4px 10px 10px;
 }
 
 .lv7-zone {
@@ -722,16 +716,15 @@ body {
   top: 200px;
   width: 36px;
   height: 72px;
-  border: 8px solid #1d3557;
-  border-radius: 0 20px 20px 0;
+  border: 3px solid var(--piece-dark);
+  border-radius: 0 18px 18px 0;
   border-left: none;
   background: transparent;
-  color: #1d3557;
+  color: var(--piece-dark);
   font-size: 9px;
   box-shadow: none;
 }
 
-/* ========== Уровень 8: книга ========== */
 .book {
   position: absolute;
   left: 50%;
@@ -747,10 +740,10 @@ body {
   top: 0;
   right: 0;
   bottom: 0;
-  background: #f8f9fa;
-  border: 2px solid #adb5bd;
-  border-radius: 0 4px 4px 0;
-  box-shadow: -4px 0 0 #dee2e6 inset;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 0 2px 2px 0;
+  box-shadow: none;
 }
 
 .lv8-zone {
@@ -758,7 +751,7 @@ body {
   top: 20px;
   width: 22px;
   height: 110px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .spine-label {
@@ -766,13 +759,12 @@ body {
   top: 200px;
   width: 40px;
   height: 88px;
-  background: #6f42c1;
-  border: 3px solid #432874;
-  color: #e0cffc;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  color: var(--surface);
   font-size: 9px;
 }
 
-/* ========== Уровень 9: окно ========== */
 .window-fix {
   position: absolute;
   left: 50%;
@@ -785,29 +777,29 @@ body {
 .window-frame {
   position: absolute;
   inset: 0;
-  border: 10px solid #8d6e63;
-  border-radius: 4px;
+  border: 8px solid var(--piece);
+  border-radius: 2px;
   background: transparent;
 }
 
 .window-bar.h {
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  height: 8px;
-  background: #6d4c41;
+  height: 6px;
+  background: var(--piece-dark);
 }
 
 .window-bar.v {
   position: absolute;
-  top: 10px;
-  bottom: 10px;
+  top: 8px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 8px;
-  background: #6d4c41;
+  width: 6px;
+  background: var(--piece-dark);
 }
 
 .lv9-zone {
@@ -823,13 +815,12 @@ body {
   top: 210px;
   width: 72px;
   height: 52px;
-  background: rgba(173, 216, 230, 0.85);
-  border: 3px solid #4682b4;
-  color: #1d3557;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
   font-size: 10px;
 }
 
-/* ========== Уровень 10: чайник ========== */
 .kettle {
   position: absolute;
   left: 50%;
@@ -846,9 +837,9 @@ body {
   bottom: 0;
   width: 100px;
   height: 90px;
-  background: #adb5bd;
-  border: 3px solid #495057;
-  border-radius: 12px 12px 20px 20px;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px 10px 16px 16px;
 }
 
 .kettle-lid {
@@ -858,9 +849,9 @@ body {
   bottom: 86px;
   width: 44px;
   height: 14px;
-  background: #868e96;
-  border: 2px solid #495057;
-  border-radius: 4px 4px 0 0;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 2px 2px 0 0;
 }
 
 .lv10-zone {
@@ -876,15 +867,14 @@ body {
   top: 210px;
   width: 48px;
   height: 22px;
-  background: #868e96;
-  border: 3px solid #495057;
-  border-radius: 4px 12px 12px 4px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 2px 10px 10px 2px;
   transform: rotate(-12deg);
-  color: #212529;
+  color: var(--surface);
   font-size: 9px;
 }
 
-/* ========== Уровень 11: радио ========== */
 .radio-box {
   position: absolute;
   left: 50%;
@@ -892,9 +882,9 @@ body {
   transform: translateX(-50%);
   width: 160px;
   height: 110px;
-  background: #343a40;
-  border: 4px solid #212529;
-  border-radius: 8px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
 }
 
 .radio-screen {
@@ -903,9 +893,9 @@ body {
   right: 16px;
   top: 16px;
   height: 36px;
-  background: #2d6a4f;
-  border: 2px solid #1b4332;
-  border-radius: 4px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
 }
 
 .radio-knob {
@@ -915,8 +905,8 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #6c757d;
-  border: 2px solid #495057;
+  background: var(--piece);
+  border: 1px solid var(--ink);
 }
 
 .lv11-zone {
@@ -933,15 +923,14 @@ body {
   top: 200px;
   width: 12px;
   height: 72px;
-  background: #ced4da;
-  border: 2px solid #495057;
-  border-radius: 2px;
-  color: #212529;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 1px;
+  color: var(--muted);
   font-size: 8px;
   writing-mode: vertical-rl;
 }
 
-/* ========== Уровень 12: полка ========== */
 .shelf-scene {
   position: absolute;
   left: 50%;
@@ -957,8 +946,8 @@ body {
   right: 0;
   top: 0;
   height: 88px;
-  background: #dee2e6;
-  border: 2px solid #adb5bd;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
 }
 
 .shelf-board {
@@ -967,9 +956,9 @@ body {
   right: 28px;
   top: 84px;
   height: 14px;
-  background: #a0522d;
-  border: 2px solid #5c3d1e;
-  border-radius: 2px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 1px;
 }
 
 .shelf-bracket {
@@ -977,9 +966,9 @@ body {
   top: 98px;
   width: 10px;
   height: 36px;
-  background: #868e96;
-  border: 2px solid #495057;
-  border-radius: 2px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 1px;
 }
 
 .sb-left {
@@ -998,12 +987,11 @@ body {
   top: 198px;
   width: 44px;
   height: 78px;
-  background: #868e96;
-  border: 3px solid #495057;
-  border-radius: 3px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 2px;
 }
 
-/* ========== Уровень 13: зеркало ========== */
 .mirror-scene {
   position: absolute;
   left: 50%;
@@ -1016,10 +1004,9 @@ body {
 .mirror-frame {
   position: absolute;
   inset: 0;
-  border: 12px solid #6d4c41;
-  border-radius: 8px;
+  border: 10px solid var(--piece);
+  border-radius: 4px;
   background: transparent;
-  box-shadow: inset 0 0 0 2px #3e2723;
 }
 
 .lv13-zone {
@@ -1035,14 +1022,13 @@ body {
   top: 200px;
   width: 72px;
   height: 96px;
-  background: rgba(200, 220, 255, 0.7);
-  border: 3px solid #5c6bc0;
-  border-radius: 4px;
-  color: #283593;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--muted);
   font-size: 9px;
 }
 
-/* ========== Уровень 14: зонт ========== */
 .umbrella-scene {
   position: absolute;
   left: 50%;
@@ -1059,8 +1045,8 @@ body {
   transform: translateX(-50%);
   width: 160px;
   height: 80px;
-  background: #e63946;
-  border: 3px solid #9d0208;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
   border-radius: 80px 80px 0 0;
 }
 
@@ -1077,14 +1063,13 @@ body {
   top: 210px;
   width: 36px;
   height: 88px;
-  background: #6f4e37;
-  border: 3px solid #3d2814;
-  border-radius: 3px;
-  color: #f5e6d3;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  color: var(--surface);
   font-size: 9px;
 }
 
-/* ========== Уровень 15: будильник ========== */
 .alarm-scene {
   position: absolute;
   left: 50%;
@@ -1099,8 +1084,8 @@ body {
   top: 0;
   width: 22px;
   height: 18px;
-  background: #e63946;
-  border: 2px solid #9d0208;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
   border-radius: 50% 50% 40% 40%;
 }
 
@@ -1123,9 +1108,8 @@ body {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: #fff8e7;
-  border: 4px solid #333;
-  box-shadow: inset 0 0 0 6px #f4a261;
+  background: var(--surface);
+  border: 2px solid var(--ink);
 }
 
 .alarm-foot {
@@ -1133,8 +1117,8 @@ body {
   bottom: 0;
   width: 12px;
   height: 20px;
-  background: #333;
-  border-radius: 2px;
+  background: var(--piece-dark);
+  border-radius: 1px;
 }
 
 .af-l {
@@ -1150,13 +1134,12 @@ body {
   top: 200px;
   width: 40px;
   height: 34px;
-  background: #e63946;
-  border: 3px solid #9d0208;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
   border-radius: 50%;
   font-size: 9px;
 }
 
-/* ========== Уровень 16: рюкзак ========== */
 .backpack-scene {
   position: absolute;
   left: 50%;
@@ -1173,9 +1156,9 @@ body {
   transform: translateX(-50%);
   width: 110px;
   height: 120px;
-  background: #457b9d;
-  border: 3px solid #1d3557;
-  border-radius: 12px 12px 8px 8px;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px 10px 6px 6px;
 }
 
 .backpack-strap-fixed {
@@ -1184,8 +1167,8 @@ body {
   top: 18px;
   width: 8px;
   height: 44px;
-  background: #1d3557;
-  border-radius: 2px;
+  background: var(--piece-dark);
+  border-radius: 1px;
 }
 
 .lv16-zone {
@@ -1200,13 +1183,12 @@ body {
   top: 200px;
   width: 36px;
   height: 72px;
-  background: #1d3557;
-  border: 2px solid #0d1b2a;
-  border-radius: 3px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   font-size: 9px;
 }
 
-/* ========== Уровень 17: телефон ========== */
 .phone-scene {
   position: absolute;
   left: 50%;
@@ -1219,9 +1201,9 @@ body {
 .phone-body {
   position: absolute;
   inset: 0;
-  background: #212529;
-  border: 4px solid #000;
-  border-radius: 16px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
 }
 
 .phone-screen {
@@ -1230,9 +1212,9 @@ body {
   right: 10px;
   top: 28px;
   bottom: 36px;
-  background: #74c69d;
-  border-radius: 6px;
-  border: 2px solid #1b4332;
+  background: var(--field);
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
 }
 
 .lv17-zone {
@@ -1247,14 +1229,13 @@ body {
   top: 210px;
   width: 36px;
   height: 36px;
-  background: #343a40;
-  border: 3px solid #000;
+  background: var(--piece);
+  border: 1px solid var(--ink);
   border-radius: 50%;
   font-size: 8px;
-  color: #adb5bd;
+  color: var(--piece-light);
 }
 
-/* ========== Уровень 18: лопата ========== */
 .shovel-scene {
   position: absolute;
   left: 50%;
@@ -1271,9 +1252,9 @@ body {
   transform: translateX(-50%);
   width: 90px;
   height: 70px;
-  background: #adb5bd;
-  border: 3px solid #495057;
-  border-radius: 8px 8px 4px 4px;
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px 6px 2px 2px;
   clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
 }
 
@@ -1290,13 +1271,12 @@ body {
   top: 200px;
   width: 40px;
   height: 88px;
-  background: #6f4e37;
-  border: 3px solid #3d2814;
-  border-radius: 3px;
+  background: var(--piece-dark);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
   font-size: 9px;
 }
 
-/* ========== Уровень 19: замок ========== */
 .padlock-scene {
   position: absolute;
   left: 50%;
@@ -1313,10 +1293,9 @@ body {
   transform: translateX(-50%);
   width: 80px;
   height: 70px;
-  background: #ffc107;
-  border: 4px solid #b8860b;
-  border-radius: 8px;
-  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.08);
+  background: var(--piece-light);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
 }
 
 .lv19-zone {
@@ -1332,15 +1311,14 @@ body {
   top: 200px;
   width: 52px;
   height: 44px;
-  border: 4px solid #b8860b;
+  border: 1px solid var(--piece-dark);
   border-bottom: none;
   border-radius: 22px 22px 0 0;
   background: transparent;
-  color: #5c4d0f;
+  color: var(--muted);
   font-size: 8px;
 }
 
-/* ========== Уровень 20: корона ========== */
 .crown-scene {
   position: absolute;
   left: 50%;
@@ -1357,9 +1335,9 @@ body {
   transform: translateX(-50%);
   width: 160px;
   height: 16px;
-  background: linear-gradient(180deg, #f4d03f, #d4af37);
-  border: 2px solid #9a7b0a;
-  border-radius: 4px;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
+  border-radius: 2px;
 }
 
 .crown-spike {
@@ -1369,8 +1347,8 @@ body {
   height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-bottom: 16px solid #d4af37;
-  filter: drop-shadow(0 1px 0 #9a7b0a);
+  border-bottom: 16px solid var(--piece);
+  filter: none;
 }
 
 .cs1 {
@@ -1402,20 +1380,19 @@ body {
   top: 200px;
   width: 48px;
   height: 56px;
-  background: linear-gradient(180deg, #f4d03f, #d4af37);
-  border: 2px solid #9a7b0a;
+  background: var(--piece);
+  border: 1px solid var(--piece-dark);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   font-size: 8px;
-  color: #5c4d0f;
+  color: var(--surface);
 }
 
 .message {
   text-align: center;
-  margin: 1rem 0 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ffdd00;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .message[hidden] {
@@ -1424,31 +1401,31 @@ body {
 
 .footer-actions {
   text-align: center;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .next-btn {
   appearance: none;
-  border: none;
-  padding: 0.65rem 1.25rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1b4332;
-  background: #d4a373;
-  border-radius: 10px;
+  border: 1px solid var(--ink);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--surface);
+  background: var(--ink);
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .next-btn:hover {
-  filter: brightness(1.05);
+  opacity: 0.85;
 }
 
 .all-done {
   margin: 0.5rem 0 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffdd00;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .all-done[hidden] {
